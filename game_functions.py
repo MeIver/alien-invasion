@@ -26,7 +26,7 @@ def check_keyup_events(event, ship):
         ship.moving_left = False
 
 
-def check_events(ai_settings, screen, stats, sb, play_button,ship, aliens, bullets, mouse_x, mouse_y):
+def check_events(ai_settings, screen, stats, sb, play_button,ship, aliens, bullets):
     """Respond to keypresses and mouse events."""
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
@@ -97,7 +97,7 @@ def update_screen(ai_settings, screen, stats,sb,ship, aliens, bullets,play_butto
     pygame.display.flip()
 
 
-def update_bullets(ai_settings, screen, ship, aliens, bullets):
+def update_bullets(ai_settings, screen, stats, sb, ship, aliens, bullets):
     # 更新子弹的位置，并删除已经消失的子弹
     bullets.update()
 
@@ -131,7 +131,7 @@ def check_bullet_alien_collisions(ai_settings, screen, stats,sb,ship, aliens, bu
         # 如果整群外星人都被消灭，就提高一个等级
         bullets.empty()
         ai_settings.increase_speed()
-        # create_fleet(ai_settings, screen, ship, aliens)
+        create_fleet(ai_settings, screen, ship, aliens)
 
         stats.level += 1
         sb.prep_level()
@@ -150,27 +150,6 @@ def change_fleet_direction(ai_settings, aliens):
     for alien in aliens.sprites():
         alien.rect.y += ai_settings.fleet_drop_speed
     ai_settings.fleet_direction *= -1
-
-
-def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
-    # 响应飞船被外星人撞到
-    if stats.ships_left > 0:
-        # Decrement ships_left.
-        stats.ships_left -= 1
-    else:
-        stats.game_active = False
-        pygame.mouse.set_visible(False)
-
-    # Empty the list of aliens and bullets.
-    aliens.empty()
-    bullets.empty()
-
-    # Create a new fleet, and center the ship.
-    create_fleet(ai_settings, screen, ship, aliens)
-    ship.center_ship()
-
-    # Pause.
-    sleep(0.5)
 
 
 def check_aliens_bottom(ai_settings, screen, stats,sb,ship, aliens, bullets):
